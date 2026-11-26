@@ -1,0 +1,94 @@
+{
+  "hotpot": [
+    {
+      "question": "Which programming language created for the United States Department of Defense in 1980 was named after the mathematician who wrote Note G for Charles Babbage's Analytical Engine?",
+      "answer": "Ada",
+      "cot": "Charles Babbage designed the Analytical Engine, and Ada Lovelace wrote extensive notes (including Note G, an algorithm for Bernoulli numbers) on it. The programming language named after her for the US Department of Defense in 1980 is Ada.",
+      "react_steps": [
+        {
+          "thought": "I need to find the mathematician who wrote Note G for Charles Babbage's Analytical Engine, and then find the programming language named after them in 1980.",
+          "action": "Search[Ada Lovelace]",
+          "observation": "Augusta Ada King, Countess of Lovelace (10 December 1815 – 27 November 1852), born Augusta Ada Byron, was an English mathematician and writer. She is chiefly known for her work on Charles Babbage's proposed mechanical general-purpose computer, the Analytical Engine. She was the first to recognize that the machine had applications beyond pure calculation. In 1843, she translated an Italian article by Luigi Menabrea on the Analytical Engine and appended extensive notes labeled A through G. Note G contained an algorithm designed for the Analytical Engine to compute Bernoulli numbers, widely regarded as the first published computer program."
+        },
+        {
+          "thought": "The first 5 sentences confirm Ada Lovelace wrote Note G, but do not mention the 1980 programming language. Let me look up '1980' or 'programming language' on this page.",
+          "action": "Lookup[1980]",
+          "observation": "(Result 1 / 1) The programming language Ada, created for the United States Department of Defense in 1980, was named in her honor."
+        },
+        {
+          "thought": "The programming language named in her honor in 1980 is Ada.",
+          "action": "Finish[Ada]",
+          "observation": "Episode finished."
+        }
+      ]
+    },
+    {
+      "question": "In what city was the composer of the film Inception born?",
+      "answer": "Frankfurt",
+      "cot": "The musical score for the 2010 film Inception was composed by Hans Zimmer. Hans Zimmer was born in Frankfurt, Germany.",
+      "react_steps": [
+        {
+          "thought": "I need to search for Inception to find who composed its musical score, then search for that composer to find their birthplace.",
+          "action": "Search[Inception]",
+          "observation": "Inception is a 2010 science fiction action heist film written and directed by Christopher Nolan, who also produced it with Emma Thomas. The film stars Leonardo DiCaprio as Dom Cobb, a professional thief who steals information by infiltrating the subconscious of his targets. He is offered a chance to have his criminal history erased as payment for the implantation of another person's idea into a target's subconscious. The ensemble cast includes Ken Watanabe, Joseph Gordon-Levitt, Marion Cotillard, Elliot Page, Tom Hardy, Cillian Murphy, and Michael Caine. Development began in 2001 after Nolan wrote an 80-page treatment about dream stealers."
+        },
+        {
+          "thought": "The composer is not in the first 5 sentences. Let me look up 'composed' on the Inception page.",
+          "action": "Lookup[composed]",
+          "observation": "(Result 1 / 1) The musical score was composed by Hans Zimmer, incorporating slowed-down brass motifs inspired by Édith Piaf's song 'Non, je ne regrette rien'."
+        },
+        {
+          "thought": "The composer is Hans Zimmer. Now I should search for Hans Zimmer to find where he was born.",
+          "action": "Search[Hans Zimmer]",
+          "observation": "Hans Florian Zimmer (born 12 September 1957) is a German film score composer and record producer. He has won two Academy Awards and four Grammy Awards, and has been nominated for three Emmys and a Tony. Zimmer was born in Frankfurt, West Germany, and moved to London as a teenager, where he began his career playing keyboards and synthesizers in bands such as The Buggles. His breakthrough film score came with Barry Levinson's Rain Man in 1988. He founded the film music studio Remote Control Productions in Santa Monica, California."
+        },
+        {
+          "thought": "Hans Zimmer was born in Frankfurt, West Germany. So the city is Frankfurt.",
+          "action": "Finish[Frankfurt]",
+          "observation": "Episode finished."
+        }
+      ]
+    }
+  ],
+  "fever": [
+    {
+      "claim": "COBOL was partly based on the FLOW-MATIC language designed by Grace Hopper.",
+      "label": "SUPPORTS",
+      "cot": "COBOL was designed in 1959 by CODASYL and drew heavily on Grace Hopper's FLOW-MATIC language. Therefore, the claim is supported.",
+      "react_steps": [
+        {
+          "thought": "I need to verify whether COBOL was partly based on FLOW-MATIC designed by Grace Hopper. Let me search for COBOL.",
+          "action": "Search[COBOL]",
+          "observation": "COBOL (an acronym for 'common business-oriented language') is a compiled English-like computer programming language designed for business use. It is an imperative, procedural, and since 2002, object-oriented language. COBOL is primarily used in business, finance, and administrative systems for companies and governments. It was designed in 1959 by CODASYL and was partly based on the FLOW-MATIC language designed by Grace Hopper. The first COBOL compilers were demonstrated in December 1960 running the same program on both RCA and Remington Rand computers."
+        },
+        {
+          "thought": "The article explicitly states that COBOL was partly based on the FLOW-MATIC language designed by Grace Hopper. This directly supports the claim.",
+          "action": "Finish[SUPPORTS]",
+          "observation": "Episode finished."
+        }
+      ]
+    },
+    {
+      "claim": "The Transformer architecture relies on recurrent neural networks to process sequences.",
+      "label": "REFUTES",
+      "cot": "The 2017 paper 'Attention Is All You Need' introduced the Transformer architecture, which relies entirely on self-attention without recurrence or convolutions. Therefore, the claim is refuted.",
+      "react_steps": [
+        {
+          "thought": "I should search for the Transformer deep learning architecture to check whether it uses recurrent neural networks.",
+          "action": "Search[Transformer]",
+          "observation": "Could not find Transformer. Similar: ['Transformer (deep learning)']"
+        },
+        {
+          "thought": "Let me search for the exact title 'Transformer (deep learning)'.",
+          "action": "Search[Transformer (deep learning)]",
+          "observation": "A transformer is a deep learning architecture developed by researchers at Google and introduced in the 2017 paper 'Attention Is All You Need'. The paper was authored by Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Transformers rely entirely on self-attention mechanisms to model dependencies between input and output tokens without using recurrence or convolutions. This design allows significantly greater parallelization during training compared to recurrent neural networks such as LSTMs. The original architecture consists of an encoder and a decoder, each composed of stacked multi-head self-attention and feed-forward sublayers."
+        },
+        {
+          "thought": "The observation states transformers rely entirely on self-attention without using recurrence. Therefore the claim is refuted.",
+          "action": "Finish[REFUTES]",
+          "observation": "Episode finished."
+        }
+      ]
+    }
+  ]
+}

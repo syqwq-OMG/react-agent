@@ -1,0 +1,22 @@
+[project]
+name = "cs336-react"
+version = "0.1.0"
+description = "CS336-style From-Scratch ReAct Agent Assignment (No Frameworks)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

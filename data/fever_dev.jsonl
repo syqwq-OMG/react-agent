@@ -1,0 +1,10 @@
+{"id": "fv-01", "claim": "Alan Turing earned his PhD from Yale University.", "label": "REFUTES", "supporting_titles": ["Alan Turing"]}
+{"id": "fv-02", "claim": "The programming language Python was named after the genus of constricting snakes.", "label": "REFUTES", "supporting_titles": ["Python (programming language)"]}
+{"id": "fv-03", "claim": "Tim Cook and Wikipedia co-founder Jimmy Wales both earned undergraduate degrees from Auburn University.", "label": "SUPPORTS", "supporting_titles": ["Tim Cook", "Jimmy Wales", "Auburn University"]}
+{"id": "fv-04", "claim": "Hans Zimmer composed the musical score for both Inception and Oppenheimer.", "label": "REFUTES", "supporting_titles": ["Inception", "Oppenheimer (film)"]}
+{"id": "fv-05", "claim": "Bletchley Park was constructed in 1883 for Sir Herbert Leon.", "label": "SUPPORTS", "supporting_titles": ["Bletchley Park"]}
+{"id": "fv-06", "claim": "K2 was first climbed in winter in January 2021 by a team of Nepali mountaineers.", "label": "SUPPORTS", "supporting_titles": ["K2"]}
+{"id": "fv-07", "claim": "Paris, Texas features a 65-foot replica of the Eiffel Tower topped with a red cowboy hat.", "label": "SUPPORTS", "supporting_titles": ["Paris, Texas"]}
+{"id": "fv-08", "claim": "Ada Lovelace was fluent in Mandarin Chinese.", "label": "NOT ENOUGH INFO", "supporting_titles": ["Ada Lovelace"]}
+{"id": "fv-09", "claim": "The Roman festival Mercuralia was celebrated annually on May 15.", "label": "SUPPORTS", "supporting_titles": ["Mercury (mythology)"]}
+{"id": "fv-10", "claim": "Nikola Tesla personally visited Kyoto in 1905.", "label": "NOT ENOUGH INFO", "supporting_titles": ["Nikola Tesla", "Kyoto"]}
