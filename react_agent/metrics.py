@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cs336_react.types import EvalSummary, Trajectory
+from react_agent.types import EvalSummary, Trajectory
 
 
 def normalize_answer(text: str) -> str:

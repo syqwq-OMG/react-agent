@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cs336_react.types import ParsedAction
+from react_agent.types import ParsedAction
 
 
 class ParseError(ValueError):

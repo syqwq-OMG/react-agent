@@ -218,7 +218,7 @@ uv run pytest
 
 All unit and integration tests run *100% offline* using deterministic fixtures (`data/wiki_corpus.json`), a scripted mock LLM (`ScriptedLLM`), and `httpx.MockTransport`. Initially, every test fails with `NotImplementedError`.
 
-Just like CS336, `tests/adapters.py` bridges the test suite to your code. By default, each `run_*` adapter forwards directly to the corresponding skeleton in `cs336_react/`. You are free to decompose your implementation into additional helper functions or classes—simply keep `tests/adapters.py` wired up so `uv run pytest` passes.
+Just like CS336, `tests/adapters.py` bridges the test suite to your code. By default, each `run_*` adapter forwards directly to the corresponding skeleton in `react_agent/`. You are free to decompose your implementation into additional helper functions or classes—simply keep `tests/adapters.py` wired up so `uv run pytest` passes.
 
 #figure(
   table(
@@ -346,7 +346,7 @@ In Yao et al. (2023), the agent interacts with Wikipedia through a deliberately 
 Why return only the first 5 sentences on `Search`? Because real Wikipedia articles are long and would flood the context window. Returning a concise lead paragraph forces the agent to use `Lookup[keyword]` strategically when deeper facts lie further down the article.
 
 #problem("wiki_env", "Deterministic Local Wikipedia Environment", 12)[
-  Implement `split_sentences` and `WikiEnv` in `cs336_react/wiki_env.py`:
+  Implement `split_sentences` and `WikiEnv` in `react_agent/wiki_env.py`:
 
   + *Sentence Splitting (`split_sentences(text)`):* Split an article string into clean, stripped, non-empty sentences on sentence-ending punctuation (`.`, `!`, `?`) followed by whitespace (or end of string). Crucially, do *not* split inside decimal numbers (e.g., `8,848.86`, `-38.83`) or version numbers (e.g., `0.9.0`).
   + *Episode Reset (`reset(question, ground_truth=None)`):* Clear all episode state (`current_title`, `current_sentences`, `last_lookup_keyword`, `lookup_matches`, `lookup_idx`, `done`, `answer`, `steps`), store `question` and `ground_truth`, and return `question`.
@@ -365,7 +365,7 @@ Why return only the first 5 sentences on `Search`? Because real Wikipedia articl
     - On any malformed or unknown action: do *not* raise an exception; return `("Invalid action. Expected Search[entity], Lookup[keyword], or Finish[answer].", False, {"invalid_action": True, "steps": self.steps})`.
 
   #deliverable[
-    Complete `cs336_react/wiki_env.py` and pass `uv run pytest -k test_wiki_env`.
+    Complete `react_agent/wiki_env.py` and pass `uv run pytest -k test_wiki_env`.
   ]
 ]
 
@@ -374,7 +374,7 @@ Why return only the first 5 sentences on `Search`? Because real Wikipedia articl
 A major failure mode of naive text-based agents is brittle regex parsing. Real LLMs emit multiline thoughts, numbered or unnumbered prefixes (`Thought 2:` vs `Thought:`), trailing whitespace, nested brackets inside tool arguments (`Finish[Yes [confirmed in 1938]]`), or—when an API provider ignores stop sequences—an entire hallucinated `Observation 1: ... Thought 2: ... Action 2: ...` continuation!
 
 #problem("action_parser", "Strict & Resilient ReAct Output Parsing", 10)[
-  Implement `parse_react_output(text, *, require_thought=False)` in `cs336_react/parser.py`:
+  Implement `parse_react_output(text, *, require_thought=False)` in `react_agent/parser.py`:
 
   + *Hallucinated Observation Guard:* Before extracting actions, truncate `text` at the first occurrence of a line starting with `Observation` followed by optional digits and a colon (e.g., `\nObservation:`, `\nObservation 1:`, or at start of string). This guarantees the parser only executes the *first* action produced by the model and ignores hallucinated future turns.
   + *Action Extraction:* Locate the first `Action` directive of the form `Action:` or `Action <N>:` followed by `ActionName[argument]`, where `ActionName` matches `[A-Za-z_][A-Za-z0-9_]*`. Parse `[argument]` with a *bracket-depth counter* rather than a naive non-greedy `\[.*?\]` regex so nested brackets like `Finish[Yes [confirmed in 1938]]` are preserved intact.
@@ -385,7 +385,7 @@ A major failure mode of naive text-based agents is brittle regex parsing. Real L
   + Return a `ParsedAction(thought=..., action_name=..., action_arg=..., raw_text=text)`.
 
   #deliverable[
-    Complete `cs336_react/parser.py` and pass `uv run pytest -k test_parser`.
+    Complete `react_agent/parser.py` and pass `uv run pytest -k test_parser`.
   ]
 ]
 
@@ -412,7 +412,7 @@ Rather than hiding API communication behind a framework or SDK, you will impleme
 ```
 
 #problem("llm_client", "Raw OpenAI-Compatible HTTP Client", 10)[
-  Implement `OpenAICompatibleClient.generate` in `cs336_react/llm_client.py`:
+  Implement `OpenAICompatibleClient.generate` in `react_agent/llm_client.py`:
 
   + *Request Construction:* Send `POST {self.base_url}/chat/completions` using `httpx.Client(timeout=self.timeout, transport=self._transport)` with headers `Authorization: Bearer {self.api_key}` and `Content-Type: application/json`.
     - Construct `messages`: prepend `{"role": "system", "content": system_prompt}` if `system_prompt` is non-empty, followed by `{"role": "user", "content": prompt}`.
@@ -422,7 +422,7 @@ Rather than hiding API communication behind a framework or SDK, you will impleme
   + *Response Parsing & Accounting:* Measure elapsed wall-clock time (`time.perf_counter()`). Extract `text = choices[0]["message"]["content"]`, `finish_reason`, and `usage` (`prompt_tokens`, `completion_tokens`, defaulting to 0 if omitted). Update `self.total_prompt_tokens`, `self.total_completion_tokens`, and `self.total_requests`. Return `GenerationResult`.
 
   #deliverable[
-    Complete `cs336_react/llm_client.py` and pass `uv run pytest -k test_llm_client`.
+    Complete `react_agent/llm_client.py` and pass `uv run pytest -k test_llm_client`.
   ]
 ]
 
@@ -447,7 +447,7 @@ Yao et al. (2023) systematically compare four prompting paradigms using the exac
 )
 
 #problem("prompt_builder", "Few-Shot Prompt Construction & Context Budgeting", 10)[
-  Implement `get_stop_sequences` and `build_prompt` in `cs336_react/prompts.py`:
+  Implement `get_stop_sequences` and `build_prompt` in `react_agent/prompts.py`:
 
   + *Stop Sequences (`get_stop_sequences(mode, step_idx)`):*
     - For `"react"` and `"act_only"`: return `[f"\nObservation {step_idx}:", "\nObservation:", f"\nObservation {step_idx + 1}:"]`.
@@ -465,7 +465,7 @@ Yao et al. (2023) systematically compare four prompting paradigms using the exac
     - If still too long (with zero few-shot examples remaining), truncate the *oldest* `history` observations (replacing excess characters with `"..."`) while *always preserving* the instruction header, target question, and the most recent step's observation and cue.
 
   #deliverable[
-    Complete `cs336_react/prompts.py` and pass `uv run pytest -k test_prompts`.
+    Complete `react_agent/prompts.py` and pass `uv run pytest -k test_prompts`.
   ]
 ]
 
@@ -483,7 +483,7 @@ With the environment, parser, HTTP client, and prompt builder in place, you are 
 ]
 
 #problem("react_agent", "Core ReAct Execution Loop & Baselines", 16)[
-  Implement `ReActAgent.run(self, question)` in `cs336_react/agent.py`:
+  Implement `ReActAgent.run(self, question)` in `react_agent/agent.py`:
 
   + *Single-Turn Modes (`standard` and `cot`):*
     - Build the prompt with `build_prompt(question, self.mode, self.examples, task=self.task, max_chars=self.max_prompt_chars)` and call `self.llm.generate(...)` once with `stop=get_stop_sequences(self.mode, 1)`.
@@ -504,7 +504,7 @@ With the environment, parser, HTTP client, and prompt builder in place, you are 
     - If `max_steps` is reached without `Finish[...]`, return `Trajectory` with `status="max_steps_exceeded"` and `final_answer=None`.
 
   #deliverable[
-    Complete `cs336_react/agent.py` and pass `uv run pytest -k test_agent`.
+    Complete `react_agent/agent.py` and pass `uv run pytest -k test_agent`.
   ]
 ]
 
@@ -519,7 +519,7 @@ Combining them yields two simple, powerful switching heuristics:
 - *CoT-SC $arrow.r$ ReAct:* Run $N$ CoT samples first and measure majority agreement $r = c_"max" / N$. If $r >= tau$ (high internal consensus), accept the voted answer immediately (saving environment calls). If $r < tau$ (uncertainty), escalate to ReAct!
 
 #problem("hybrid_react_cot_sc", "Self-Consistency & Hybrid Switching Agents", 10)[
-  Implement `self_consistency_vote` and `HybridReActAgent.run` in `cs336_react/hybrid.py`:
+  Implement `self_consistency_vote` and `HybridReActAgent.run` in `react_agent/hybrid.py`:
 
   + *Self-Consistency Voting (`self_consistency_vote(answers)`):*
     - Filter out empty/whitespace-only answers. If none remain, raise `ValueError`.
@@ -532,7 +532,7 @@ Combining them yields two simple, powerful switching heuristics:
     - Populate `metadata["strategy_used"]` with one of `"react"`, `"cot_sc_fallback"`, `"cot_sc"`, or `"react_fallback"`, and record `metadata["agreement"]` when CoT-SC runs.
 
   #deliverable[
-    Complete `cs336_react/hybrid.py` and pass `uv run pytest -k test_hybrid`.
+    Complete `react_agent/hybrid.py` and pass `uv run pytest -k test_hybrid`.
   ]
 ]
 
@@ -550,7 +550,7 @@ Real-world agents rarely operate on a single hardcoded environment. Look at ques
 ]
 
 #problem("tool_system", "Extensible Tool Registry & Safe AST Calculator", 10)[
-  Implement `ToolRegistry`, `CalculatorTool`, `WikiSearchTool`, and `WikiLookupTool` in `cs336_react/tools.py`:
+  Implement `ToolRegistry`, `CalculatorTool`, `WikiSearchTool`, and `WikiLookupTool` in `react_agent/tools.py`:
 
   + *`ToolRegistry`:*
     - `register(tool)`: Store `tool` keyed by `tool.name`; raise `ValueError` if already registered.
@@ -568,7 +568,7 @@ Real-world agents rarely operate on a single hardcoded environment. Look at ques
   + *`WikiSearchTool` & `WikiLookupTool`:* Thin wrappers delegating `.execute(arg)` to `self.env.search(arg)` and `self.env.lookup(arg)`.
 
   #deliverable[
-    Complete `cs336_react/tools.py` and pass `uv run pytest -k test_tools`.
+    Complete `react_agent/tools.py` and pass `uv run pytest -k test_tools`.
   ]
 ]
 
@@ -582,7 +582,7 @@ Real-world agents rarely operate on a single hardcoded environment. Look at ques
 To compare agents rigorously, we adopt the exact evaluation metrics used in SQuAD and HotpotQA (Yang et al., 2018; Yao et al., 2023).
 
 #problem("metrics_and_eval", "Normalization, Exact Match, Token F1, & Summary", 8)[
-  Implement `normalize_answer`, `exact_match_score`, `token_f1_score`, and `summarize_trajectories` in `cs336_react/metrics.py`:
+  Implement `normalize_answer`, `exact_match_score`, `token_f1_score`, and `summarize_trajectories` in `react_agent/metrics.py`:
 
   + *`normalize_answer(text)`* (exact SQuAD/HotpotQA pipeline):
     1. Lowercase `text`.
@@ -601,7 +601,7 @@ To compare agents rigorously, we adopt the exact evaluation metrics used in SQuA
     - Compute mean EM, mean F1, finish rate (fraction with `status == "finished"`), average steps, average prompt/completion tokens, total tokens across all trajectories, average latency, and `status_counts` dictionary. Return `EvalSummary`.
 
   #deliverable[
-    Complete `cs336_react/metrics.py` and pass `uv run pytest -k test_metrics` (and the full offline suite `uv run pytest`).
+    Complete `react_agent/metrics.py` and pass `uv run pytest -k test_metrics` (and the full offline suite `uv run pytest`).
   ]
 ]
 

@@ -1,5 +1,5 @@
 [project]
-name = "cs336-react"
+name = "react-agent"
 version = "0.1.0"
 description = "CS336-style From-Scratch ReAct Agent Assignment (No Frameworks)"
 readme = "README.md"

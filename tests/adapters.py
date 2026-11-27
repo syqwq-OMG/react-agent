@@ -1,7 +1,7 @@
 """CS336-style adapter hooks connecting the test suite to your implementation.
 
 By default, each adapter forwards directly to the corresponding skeleton class or
-function in `cs336_react/`. If you decide to reorganize or rename internal modules,
+function in `react_agent/`. If you decide to reorganize or rename internal modules,
 update the corresponding adapter here so the test suite continues to work.
 """
 
@@ -11,19 +11,19 @@ from typing import Any, Literal
 
 import httpx
 
-from cs336_react.agent import ReActAgent
-from cs336_react.hybrid import HybridReActAgent, HybridStrategy, self_consistency_vote
-from cs336_react.llm_client import OpenAICompatibleClient
-from cs336_react.metrics import (
+from react_agent.agent import ReActAgent
+from react_agent.hybrid import HybridReActAgent, HybridStrategy, self_consistency_vote
+from react_agent.llm_client import OpenAICompatibleClient
+from react_agent.metrics import (
     exact_match_score,
     normalize_answer,
     summarize_trajectories,
     token_f1_score,
 )
-from cs336_react.parser import parse_react_output
-from cs336_react.prompts import build_prompt, get_stop_sequences
-from cs336_react.tools import CalculatorTool, ToolRegistry, WikiLookupTool, WikiSearchTool
-from cs336_react.types import (
+from react_agent.parser import parse_react_output
+from react_agent.prompts import build_prompt, get_stop_sequences
+from react_agent.tools import CalculatorTool, ToolRegistry, WikiLookupTool, WikiSearchTool
+from react_agent.types import (
     EvalSummary,
     GenerationResult,
     LLMClient,
@@ -32,7 +32,7 @@ from cs336_react.types import (
     StepRecord,
     Trajectory,
 )
-from cs336_react.wiki_env import WikiEnv, split_sentences
+from react_agent.wiki_env import WikiEnv, split_sentences
 
 
 # --- Problem 1: wiki_env ---

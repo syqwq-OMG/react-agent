@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from cs336_react.parser import ParseError
+from react_agent.parser import ParseError
 from tests.adapters import run_parse_react_output
 
 

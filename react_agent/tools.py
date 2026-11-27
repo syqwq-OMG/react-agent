@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from cs336_react.wiki_env import WikiEnv
+from react_agent.wiki_env import WikiEnv
 
 
 class Tool(Protocol):

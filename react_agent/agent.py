@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from cs336_react.types import LLMClient, PromptMode, Trajectory
-from cs336_react.wiki_env import WikiEnv
+from react_agent.types import LLMClient, PromptMode, Trajectory
+from react_agent.wiki_env import WikiEnv
 
 if TYPE_CHECKING:
-    from cs336_react.tools import ToolRegistry
+    from react_agent.tools import ToolRegistry
 
 
 class ReActAgent:

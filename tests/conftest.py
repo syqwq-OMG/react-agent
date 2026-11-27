@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from cs336_react.types import GenerationResult
+from react_agent.types import GenerationResult
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 

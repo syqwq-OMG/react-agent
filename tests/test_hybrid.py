@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from cs336_react.agent import ReActAgent
+from react_agent.agent import ReActAgent
 from tests.adapters import run_create_wiki_env, run_hybrid_agent, run_self_consistency_vote
 from tests.conftest import ScriptedLLM
 

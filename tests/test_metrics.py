@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cs336_react.types import StepRecord, Trajectory
+from react_agent.types import StepRecord, Trajectory
 from tests.adapters import (
     run_exact_match,
     run_normalize_answer,

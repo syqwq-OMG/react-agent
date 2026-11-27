@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from cs336_react.types import GenerationResult
+from react_agent.types import GenerationResult
 
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 

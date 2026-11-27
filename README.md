@@ -7,7 +7,7 @@ Read the full assignment specification in [`assignment1_react.pdf`](./assignment
 ## Rules
 
 - **No agent frameworks** (no LangChain, LangGraph, LlamaIndex, PydanticAI, AutoGen, CrewAI, etc.) and **no high-level LLM SDKs** (use `httpx` directly so you understand HTTP payloads, stop sequences, retries, and token accounting).
-- Implement all core components yourself inside `cs336_react/` and connect them in `tests/adapters.py`.
+- Implement all core components yourself inside `react_agent/` and connect them in `tests/adapters.py`.
 
 ## Setup
 
@@ -42,7 +42,7 @@ uv run pytest -k test_metrics
 .
 ├── assignment1_react.pdf        # Full assignment handout
 ├── handout/assignment1_react.typ
-├── cs336_react/                 # Your implementation goes here
+├── react_agent/                 # Your implementation goes here
 │   ├── types.py                 # Provided data models
 │   ├── wiki_env.py              # Problem 1: Wikipedia environment
 │   ├── parser.py                # Problem 2: ReAct output parser

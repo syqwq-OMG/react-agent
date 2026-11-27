@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from cs336_react.tools import CalculatorTool, ToolRegistry
+from react_agent.tools import CalculatorTool, ToolRegistry
 from tests.adapters import (
     run_calculator,
     run_create_wiki_env,

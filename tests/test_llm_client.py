@@ -7,7 +7,7 @@ import json
 import httpx
 import pytest
 
-from cs336_react.llm_client import LLMClientError
+from react_agent.llm_client import LLMClientError
 from tests.adapters import run_create_llm_client, run_llm_generate
 
 

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Literal
 
-from cs336_react.agent import ReActAgent
-from cs336_react.types import Trajectory
+from react_agent.agent import ReActAgent
+from react_agent.types import Trajectory
 
 HybridStrategy = Literal["react_to_cot_sc", "cot_sc_to_react"]
 

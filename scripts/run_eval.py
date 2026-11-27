@@ -26,13 +26,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from cs336_react.agent import ReActAgent
-from cs336_react.hybrid import HybridReActAgent
-from cs336_react.llm_client import OpenAICompatibleClient
-from cs336_react.metrics import summarize_trajectories
-from cs336_react.tools import CalculatorTool, ToolRegistry, WikiLookupTool, WikiSearchTool
-from cs336_react.types import EvalExample
-from cs336_react.wiki_env import WikiEnv
+from react_agent.agent import ReActAgent
+from react_agent.hybrid import HybridReActAgent
+from react_agent.llm_client import OpenAICompatibleClient
+from react_agent.metrics import summarize_trajectories
+from react_agent.tools import CalculatorTool, ToolRegistry, WikiLookupTool, WikiSearchTool
+from react_agent.types import EvalExample
+from react_agent.wiki_env import WikiEnv
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 

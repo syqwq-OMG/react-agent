@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from cs336_react.types import PromptMode, StepRecord
+from react_agent.types import PromptMode, StepRecord
 
 
 def get_stop_sequences(mode: PromptMode, step_idx: int) -> list[str]:

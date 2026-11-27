@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cs336_react.types import StepRecord
+from react_agent.types import StepRecord
 from tests.adapters import run_build_prompt, run_get_stop_sequences
 
 
